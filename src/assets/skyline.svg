@@ -1,0 +1,17 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 132" fill="none">
+  <defs>
+    <pattern id="floor" width="16" height="13" patternUnits="userSpaceOnUse">
+      <path d="M0 13V0H16" stroke="#9ce3dd" stroke-opacity=".45" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <circle cx="336" cy="78" r="42" fill="#ffca65"/>
+  <path fill="#215c69" d="M0 132V112H32V93H59V104H96V77H133V57H158V98H184V115H263V97H289V83H303V56H335V96H385V64H404V39H421V100H441V79H485V120H520V132Z"/>
+  <path d="M56 132V99H112V132M112 132V65H176V132M223 132V104H271V132M320 132V78H368V132M368 132V52H416V132M432 132V91H480V132" fill="#113c4d" stroke="#84c8ca"/>
+  <path d="M56 132V99H112V65H176V132M223 132V104H271V132M320 132V78H368V52H416V132M432 132V91H480V132" fill="url(#floor)"/>
+  <g stroke="#ffcd76" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M196 132V28L202 6L208 28V132M196 132l12-13-12-13 12-13-12-13 12-13-12-13 12-13M140 28H315L335 37H140ZM145 28L202 6L296 28M219 37V49H208M196 44H178V37"/>
+    <path d="M142 37l9-9 9 9 9-9 9 9 9-9 9 9 9-9 9 9 9-9 9 9 9-9 9 9 9-9 9 9 9-9 9 9 9-9 9 9 9-9 9 9"/>
+    <path d="M272 37V68L277 74L282 68V37M277 74L252 88H302L277 74"/>
+    <path fill="#ffcd76" d="M251 88H303V92H251ZM141 37H161V46H141Z"/>
+  </g>
+</svg>

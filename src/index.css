@@ -1,0 +1,10 @@
+﻿* { box-sizing:border-box }
+body { margin:0; font:14px/1.45 "Segoe UI",sans-serif; background:#f4f6fa; color:#17263d }
+h1,h2 { margin:0; letter-spacing:-.5px; color:#17263d }
+h2 { font-size:17px }
+a,button { font:inherit; font-weight:600; color:#245ec7; display:inline-flex; align-items:center; gap:8px; cursor:pointer; text-decoration:none }
+button { border:none; background:none; padding:6px; color:inherit }
+button:hover,a:hover { filter:brightness(.85) }
+input { font:inherit; padding:10px; border:1px solid #ced7e4; border-radius:8px; min-width:0; max-width:100% }
+:focus-visible { outline:3px solid #609cff; outline-offset:2px }
+svg { flex-shrink:0 }

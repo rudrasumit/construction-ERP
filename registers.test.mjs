@@ -1,0 +1,77 @@
+﻿import assert from "node:assert/strict"
+
+export async function checkRegisters(page,saved=false) {
+  await page.setViewportSize({width:1280,height:800})
+  for(const path of ["finance","workforce","equipment","documents","reports"]) {
+    await page.click('nav a[href="/'+path+'"]')
+    const form=page.locator("form").filter({has:page.getByText("Add record",{exact:true})})
+    await form.locator("select").selectOption({index:1})
+    await form.locator("[name=name]").fill(path+"-example")
+    await form.locator("[name=detail]").fill("Site test")
+    if(["finance","reports"].includes(path)) await form.locator("[name=qty]").fill("100")
+    await form.locator("button").click()
+    await page.locator("p").getByText(path+"-example",{exact:false}).waitFor()
+    if(saved) {
+      await page.reload()
+      await page.locator("p").getByText(path+"-example",{exact:false}).waitFor()
+    }
+  }
+  if(!saved) await page.getByText(/Work cost ₹100/).waitFor()
+  await page.click('nav a[href="/workforce"]')
+  const mark=async()=>{
+    await page.selectOption("[name=person]",{index:1})
+    await page.selectOption("[name=status]","Present")
+    await page.getByText("Record attendance").click()
+  }
+  await mark()
+  await page.getByText(/Today · Present 1/).waitFor()
+  await mark()
+  await page.getByText(/Attendance already recorded/).waitFor()
+  for(const path of ["safety","quality"]) {
+    await page.click('nav a[href="/'+path+'"]')
+    await page.selectOption("[name=site]",{index:1})
+    await page.fill("[name=name]",path+"-01")
+    await page.fill("[name=detail]","Test record")
+    await page.selectOption("[name=result]",path==="quality"?"Defect":"High")
+    await page.fill("[name=responsible]","Site lead")
+    await page.click("form button")
+    await page.fill("[name=resolution]","Verified correction")
+    await page.getByText("Close item").click()
+    await page.getByText(/Verified correction/).waitFor()
+    if(saved) {
+      await page.reload()
+      await page.getByText(/Verified correction/).waitFor()
+    }
+  }
+  await page.click('nav a[href="/planning"]')
+  await page.getByText("New task",{exact:true}).click()
+  const newTask=page.locator("details form").first()
+  await newTask.locator("[name=site]").selectOption({index:1})
+  await newTask.locator("[name=name]").fill("Review drawings")
+  await newTask.locator("[name=assignee]").fill("Site lead")
+  for(const key of ["start","due"]) await newTask.locator("[name="+key+"]").fill("2025-01-01")
+  await newTask.getByText("Create task").click()
+  await page.locator(".timeitem").filter({hasText:"Review drawings"}).click()
+  await page.getByText("Show all tasks").waitFor()
+  await page.click('header .alerts')
+  await page.getByText("Overdue · Review drawings").click()
+  await page.fill("[name=progress]","100")
+  await page.fill("[name=note]","Approved drawings")
+  await page.getByText("Update progress").click()
+  await page.getByText("Completed",{exact:true}).first().waitFor()
+  await page.click("header .alerts")
+  await page.getByRole("button",{name:"Schedule · 0"}).click()
+  await page.getByText("No open items in this view.").waitFor()
+  await page.click('nav a[href="/suppliers"]')
+  await page.fill("[name=name]","Test merchant")
+  await page.fill("[name=contact]","Test contact")
+  await page.getByText("Add supplier").click()
+  await page.locator("h2").filter({hasText:"Test merchant"}).waitFor()
+  await page.keyboard.press("Control+k")
+  await page.keyboard.type("Test merchant")
+  await page.keyboard.press("Enter")
+  await page.getByText("Supplier directory · 1").waitFor()
+  await page.setViewportSize({width:360,height:780})
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await page.setViewportSize({width:1280,height:800})
+}
